@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Actividad T2L2 — Terminal Linux</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #0d1117;
+    color: #c9d1d9;
+    font-family: system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+    padding: 1.5rem;
+  }
+  .container {
+    max-width: 880px;
+    margin: 0 auto;
+  }
+  header {
+    border-bottom: 2px solid #30363d;
+    padding-bottom: 1.25rem;
+    margin-bottom: 2rem;
+  }
+  header h1 {
+    font-size: 1.8rem;
+    color: #58a6ff;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  header h1::before {
+    content: "$";
+    font-family: 'SFMono-Regular', 'Cascadia Code', 'Consolas', 'Liberation Mono', monospace;
+    color: #3fb950;
+    font-weight: 400;
+  }
+  header p {
+    margin-top: 0.6rem;
+    color: #8b949e;
+    font-size: 0.95rem;
+  }
+  .grupo {
+    background: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 8px;
+    margin-bottom: 1.75rem;
+    overflow: hidden;
+  }
+  .grupo-titulo {
+    background: #1c2128;
+    padding: 0.75rem 1rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-bottom: 1px solid #30363d;
+    color: #f0f6fc;
+  }
+  .grupo-titulo .badge {
+    display: inline-block;
+    background: #238636;
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 0.15rem 0.55rem;
+    border-radius: 10px;
+    margin-left: 0.5rem;
+    vertical-align: middle;
+  }
+  .exercicio {
+    padding: 1rem 1rem 0.75rem;
+    border-bottom: 1px solid #21262d;
+  }
+  .exercicio:last-of-type { border-bottom: none; }
+  .exercicio h3 {
+    font-size: 1rem;
+    color: #f0f6fc;
+    margin-bottom: 0.4rem;
+  }
+  .exercicio h3 .num {
+    color: #58a6ff;
+    margin-right: 0.35rem;
+  }
+  .exercicio p {
+    color: #c9d1d9;
+    font-size: 0.9rem;
+    margin-bottom: 0.6rem;
+  }
+  .bloco-cmd {
+    background: #0d1117;
+    border: 1px solid #30363d;
+    border-radius: 6px;
+    padding: 0.7rem 1rem;
+    font-family: 'SFMono-Regular', 'Cascadia Code', 'Consolas', 'Liberation Mono', monospace;
+    font-size: 0.85rem;
+    color: #7ee787;
+    overflow-x: auto;
+    white-space: pre;
+    line-height: 1.5;
+    margin-bottom: 0.25rem;
+  }
+  .bloco-cmd .prompt {
+    color: #8b949e;
+    user-select: none;
+  }
+  .bloco-conteudo {
+    background: #0d1117;
+    border: 1px solid #30363d;
+    border-radius: 6px;
+    padding: 0.7rem 1rem;
+    font-family: 'SFMono-Regular', 'Cascadia Code', 'Consolas', 'Liberation Mono', monospace;
+    font-size: 0.85rem;
+    color: #c9d1d9;
+    overflow-x: auto;
+    white-space: pre;
+    line-height: 1.5;
+  }
+  .nota {
+    background: #1c2128;
+    border-left: 3px solid #d29922;
+    padding: 0.55rem 0.85rem;
+    border-radius: 0 6px 6px 0;
+    font-size: 0.82rem;
+    color: #d29922;
+    margin-top: 0.5rem;
+  }
+  footer {
+    margin-top: 2.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid #30363d;
+    text-align: center;
+    font-size: 0.8rem;
+    color: #484f58;
+  }
+
+  @media (max-width: 480px) {
+    body { padding: 0.75rem; }
+    header h1 { font-size: 1.35rem; }
+    .grupo-titulo { font-size: 1rem; }
+    .bloco-cmd, .bloco-conteudo { font-size: 0.75rem; padding: 0.5rem 0.7rem; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <h1>Actividad T2L2</h1>
+  <p>Atividade didática de terminal Linux para praticar comandos básicos
+  (mkdir, cd, touch, nano, mv, cp) e o comando <strong>grep</strong>
+  com suas variações <strong>-i</strong>, <strong>-r</strong>,
+  <strong>-E</strong>, <strong>-c</strong> e <strong>-n</strong>.</p>
+  <p>Todos os exercícios a seguir foram executados sequencialmente dentro
+  de uma mesma sessão de terminal, evoluindo da preparação do ambiente até
+  a busca avançada com expressões regulares.</p>
+</header>
+
+<!-- ================================================================== -->
+<section class="grupo">
+  <div class="grupo-titulo">
+    Preparação do ambiente
+    <span class="badge">1 – 3</span>
+  </div>
+
+  <div class="exercicio">
+    <h3><span class="num">1.</span> Criar a pasta de trabalho</h3>
+    <p>Cria o diretório <strong>T2L2</strong> que conterá todos os
+    arquivos da atividade.</p>
+    <div class="bloco-cmd"><span class="prompt">$ </span>mkdir "T2L2"</div>
+  </div>
+
+  <div class="exercicio">
+    <h3><span class="num">2.</span> Entrar na pasta e criar o arquivo</h3>
+    <p>Acessa o diretório recem-criado e gera o arquivo vazio
+    <strong>demo.txt</strong> com o comando <code>touch</code>.</p>
+    <div class="bloco-cmd"><span class="prompt">$ </span>cd T2L2</div>
+    <div class="bloco-cmd"><span class="prompt">$ </span>touch demo.txt</div>
+  </div>
+
+  <div class="exercicio">
+    <h3><span class="num">3.</span> Escrever o conteúdo do arquivo</h3>
+    <p>Abre o editor <strong>nano</strong> para digitar cinco linhas com
+    regras específicas de capitalização. O conteúdo inserido é:</p>
+    <div class="bloco-cmd"><span class="prompt">$ </span>nano demo.txt</div>
+    <div class="bloco-conteudo">ESTA ÉS LA PRIMERA LÍNIA EN MAJÚSCULES EN ESTE FITXER
+esta és la primera línia en minúscules en este fitxer
+Esta Línia Té Totes Les Primeres Lletres De Cada Paraula En Majúscules
+
+Esta és l'última línia</div>
+    <div class="nota">A quarta linha está intencionalmente em branco,
+    conforme o enunciado da atividade.</div>
+  </div>
+</section>
+
+<!-- ================================================================== -->
+<section class="grupo">
+  <div class="grupo-titulo">
+    Busca básica com grep
+    <span class="badge">4 – 5</span>
+  </div>
+
+  <div class="exercicio">
+    <h3><span class="num">4.</span> Buscar a palavra "esta"</h3>
+    <p>Procura a ocorrência exata (sensível a maiúsculas/minúsculas) da
+    string <strong>"esta"</strong> dentro de <strong>demo.txt</strong>.
+    Apenas a linha com o termo em minúsculas será retornada.</p>
+    <div class="bloco-cmd"><span class="prompt">$ </span>grep "esta" demo.txt</div>
+  </div>
+
+  <div class="exercicio">
+    <h3><span class="num">5.</span> Buscar "línia" ignorando capitalização</h3>
+    <p>Usa a flag <strong>-i</strong> (<em>ignore case</em>) para
+    encontrar todas as linhas que contenham <strong>"línia"</strong>
+    independentemente de maiúsculas ou minúsculas. Com isso, linhas
+    com "LÍNIA", "línia" e "Línia" serão incluídas no resultado.</p>
+    <div class="bloco-cmd"><span class="prompt">$ </span>grep -i "línia" demo.txt</div>
+  </div>
+</section>
+
+<!-- ================================================================== -->
+<section class="grupo">
+  <div class="grupo-titulo">
+    Organização + busca recursiva
+    <span class="badge">6</span>
+  </div>
+
+  <div class="exercicio">
+    <h3><span class="num">6.</span> Criar subpasta, mover, copiar e buscar recursivamente</h3>
+    <p>Organiza os arquivos em uma subpasta chamada <strong>prova</strong>,
+    faz uma cópia do arquivo e executa uma busca recursiva com
+    <strong>grep -r</strong> para localizar <strong>"línia"</strong>
+    em todos os arquivos da subárvore.</p>
+    <div class="bloco-cmd"><span class="prompt">$ </span>mkdir prova</div>
+    <div class="bloco-cmd"><span class="prompt">$ </span>mv demo.txt prova</div>
+    <div class="bloco-cmd"><span class="prompt">$ </span>cd prova</div>
+    <div class="bloco-cmd"><span class="prompt">$ </span>cp demo.txt demo2.txt</div>
+    <div class="bloco-cmd"><span class="prompt">$ </span>grep -r "línia"</div>
+    <div class="nota">O comando original continha um pipe incorreto entre
+    <code>mkdir</code> e <code>mv</code>; aqui foram separados em comandos
+    sequenciais. A flag <strong>-r</strong> faz a busca descer
+    recursivamente pelos diretórios.</div>
+  </div>
+</section>
+
+<!-- ================================================================== -->
+<section class="grupo">
+  <div class="grupo-titulo">
+    Padrões com expressões regulares
+    <span class="badge">7 – 8</span>
+  </div>
+
+  <div class="exercicio">
+    <h3><span class="num">7.</span> Buscar "línia" OU "blanc"</h3>
+    <p>Utiliza <strong>grep -E</strong> (expressões regulares estendidas)
+    com o operador <strong>|</strong> (pipe lógico) para encontrar
+    linhas que contenham <strong>"línia"</strong> ou
+    <strong>"blanc"</strong>. A flag <strong>-r</strong> torna a busca
+    recursiva.</p>
+    <div class="bloco-cmd"><span class="prompt">$ </span>grep -Er "línia|blanc"</div>
+  </div>
+
+  <div class="exercicio">
+    <h3><span class="num">8.</span> Buscar "Línia" OU "Totes"</h3>
+    <p>De forma análoga, busca linhas que contenham
+    <strong>"Línia"</strong> (com L maiúsculo) ou
+    <strong>"Totes"</strong> usando regex estendida com busca recursiva.</p>
+    <div class="bloco-cmd"><span class="prompt">$ </span>grep -Er "Línia|Totes"</div>
+  </div>
+</section>
+
+<!-- ================================================================== -->
+<section class="grupo">
+  <div class="grupo-titulo">
+    Contar e numerar resultados
+    <span class="badge">9 – 10</span>
+  </div>
+
+  <div class="exercicio">
+    <h3><span class="num">9.</span> Contar linhas que contêm "línia"</h3>
+    <p>Em vez de usar <code>| wc -l</code>, o comando
+    <strong>grep -c</strong> conta diretamente quantas linhas em cada
+    arquivo correspondem ao padrão. Com a flag <strong>-r</strong> a
+    contagem é feita recursivamente em todos os arquivos da subpasta.</p>
+    <div class="bloco-cmd"><span class="prompt">$ </span>grep -rc "línia"</div>
+    <div class="nota">A atividade original usava <code>grep -r "línia" | wc -l</code>;
+    aqui adotamos <code>grep -c</code> conforme proposto no enunciado da
+    tarefa, que é mais direto e eficiente para contagem.</div>
+  </div>
+
+  <div class="exercicio">
+    <h3><span class="num">10.</span> Numerar as linhas encontradas</h3>
+    <p>Com a flag <strong>-n</strong> o grep antecede cada resultado com
+    o número da linha dentro do arquivo. Combinada com <strong>-r</strong>,
+    a saída mostra o caminho do arquivo, o número da linha e o conteúdo
+    correspondente.</p>
+    <div class="bloco-cmd"><span class="prompt">$ </span>grep -rn "línia"</div>
+  </div>
+</section>
+
+<footer>
+  Conteúdo baseado no arquivo readme.txt do repositório actividadT2L2.
+  Comandos corrigidos (aspas retas, <code>mkdir</code>, separação de
+  comandos no exercício 6).
+</footer>
+
+</div>
+</body>
+</html>
