@@ -187,7 +187,9 @@ Esta Línia Té Totes Les Primeres Lletres De Cada Paraula En Majúscules
 
 Esta és l'última línia</div>
     <div class="nota">A quarta linha está intencionalmente em branco,
-    conforme o enunciado da atividade.</div>
+    conforme o enunciado da atividade. A linha "La línia de dalt està
+    en blanc" é uma nota explicativa do arquivo original, não parte
+    do conteúdo do arquivo.</div>
   </div>
 </section>
 
@@ -234,9 +236,10 @@ Esta és l'última línia</div>
     <div class="bloco-cmd"><span class="prompt">$ </span>cd prova</div>
     <div class="bloco-cmd"><span class="prompt">$ </span>cp demo.txt demo2.txt</div>
     <div class="bloco-cmd"><span class="prompt">$ </span>grep -r "línia"</div>
-    <div class="nota">O comando original continha um pipe incorreto entre
-    <code>mkdir</code> e <code>mv</code>; aqui foram separados em comandos
-    sequenciais. A flag <strong>-r</strong> faz a busca descer
+    <div class="nota">O comando original continha o typo <code>mkidr</code>
+    (em vez de <code>mkdir</code>) e um pipe incorreto entre
+    <code>mkdir</code> e <code>mv</code>; aqui foram corrigidos para
+    comandos sequenciais. A flag <strong>-r</strong> faz a busca descer
     recursivamente pelos diretórios.</div>
   </div>
 </section>
@@ -298,8 +301,9 @@ Esta és l'última línia</div>
 
 <footer>
   Conteúdo baseado no arquivo readme.txt do repositório actividadT2L2.
-  Comandos corrigidos (aspas retas, <code>mkdir</code>, separação de
-  comandos no exercício 6).
+  Comandos corrigidos (aspas retas, <code>mkidr</code> → <code>mkdir</code>,
+  pipe removido no exercício 6, <code>grep -c</code> no lugar de
+  <code>wc -l</code> no exercício 9).
 </footer>
 
 </div>
