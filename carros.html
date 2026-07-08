@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AutoGallery — Paixão sobre rodas</title>
+  <style>
+    /* ── Reset & base ── */
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #f8fafc;
+      color: #0f172a;
+      line-height: 1.6;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 70vh;
+      padding: 4rem 1.5rem;
+      background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 50%, #020617 100%);
+      color: #e2e8f0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 6px;
+      background: linear-gradient(90deg, #ef4444, #f59e0b, #22c55e, #3b82f6, #a855f7);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 7vw, 4.5rem);
+      margin: 0 0 0.75rem;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: clamp(1.05rem, 2.5vw, 1.4rem);
+      max-width: 48ch;
+      margin: 0 0 2rem;
+      color: #94a3b8;
+    }
+
+    .hero .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.85rem 2.2rem;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #0f172a;
+      font-weight: 700;
+      font-size: 1.05rem;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .hero .cta:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(245, 158, 11, 0.4);
+    }
+
+    /* ── Gallery section ── */
+    .gallery {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 4rem 1.5rem;
+    }
+
+    .gallery h2 {
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      text-align: center;
+      margin: 0 0 0.5rem;
+    }
+
+    .gallery .subtitle {
+      text-align: center;
+      color: #64748b;
+      margin: 0 0 3rem;
+      font-size: 1.05rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    /* ── Card ── */
+    .card {
+      background: #ffffff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+    }
+
+    .card .thumb {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .card .body {
+      padding: 1.25rem 1.5rem 1.75rem;
+    }
+
+    .card h3 {
+      margin: 0 0 0.4rem;
+      font-size: 1.25rem;
+      color: #0f172a;
+    }
+
+    .card .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: #475569;
+      margin-bottom: 0.6rem;
+    }
+
+    .card .badge.sport { background: #fee2e2; color: #b91c1c; }
+    .card .badge.suv   { background: #dbeafe; color: #1e40af; }
+    .card .badge.eletrico { background: #dcfce7; color: #166534; }
+    .card .badge.hatch { background: #fef3c7; color: #92400e; }
+    .card .badge.luxo  { background: #f3e8ff; color: #6b21a8; }
+    .card .badge.pickup { background: #e0f2fe; color: #075985; }
+
+    .card p {
+      margin: 0 0 0.8rem;
+      color: #475569;
+      font-size: 0.95rem;
+    }
+
+    .card .specs {
+      display: flex;
+      gap: 1rem;
+      font-size: 0.85rem;
+      color: #64748b;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 0.75rem;
+    }
+
+    .card .specs span {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      color: #94a3b8;
+      font-size: 0.88rem;
+      border-top: 1px solid #e2e8f0;
+      background: #ffffff;
+    }
+
+    /* ── Responsive tweaks ── */
+    @media (width <= 640px) {
+      .hero { min-height: 50vh; padding: 3rem 1rem; }
+      .grid { gap: 1.25rem; }
+      .card .thumb { height: 160px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══ Hero ═══ -->
+  <header class="hero">
+    <h1>Paixão <span>sobre rodas</span></h1>
+    <p>Explore uma seleção dos carros mais emblemáticos do mundo — do rugido dos esportivos à robustez dos off-road.</p>
+    <a class="cta" href="#galeria">Ver galeria &darr;</a>
+  </header>
+
+  <!-- ═══ Gallery ═══ -->
+  <main id="galeria" class="gallery">
+    <h2>Galeria de modelos</h2>
+    <p class="subtitle">Clique nos cards para saber mais sobre cada veículo.</p>
+
+    <div class="grid">
+
+      <!-- ── card 1 ── -->
+      <article class="card">
+        <img
+          class="thumb"
+          src="https://images.unsplash.com/photo-1592198084033-aade902d1aae?w=600&h=400&fit=crop"
+          alt="Ferrari 296 GTB"
+          loading="lazy"
+        >
+        <div class="body">
+          <span class="badge sport">Esportivo</span>
+          <h3>Ferrari 296 GTB</h3>
+          <p>Híbrido plug-in com motor V6 biturbo de 830 cv. Acelera de 0 a 100 km/h em 2,9 segundos.</p>
+          <div class="specs">
+            <span>&#9889; 830 cv</span>
+            <span>&#128652; 330 km/h</span>
+            <span>&#128167; 25 km (elétrico)</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- ── card 2 ── -->
+      <article class="card">
+        <img
+          class="thumb"
+          src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=600&h=400&fit=crop"
+          alt="Jeep Wrangler"
+          loading="lazy"
+        >
+        <div class="body">
+          <span class="badge suv">SUV</span>
+          <h3>Jeep Wrangler Rubicon</h3>
+          <p>Ícone off-road com tração 4×4, diferenciais blocantes e suspensão preparada para qualquer terreno.</p>
+          <div class="specs">
+            <span>&#128663; 4×4</span>
+            <span>&#9889; 272 cv</span>
+            <span>&#128176; Desde R$ 290.000</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- ── card 3 ── -->
+      <article class="card">
+        <img
+          class="thumb"
+          src="https://images.unsplash.com/photo-1560958089-b8a1929cea89?w=600&h=400&fit=crop"
+          alt="Tesla Model 3"
+          loading="lazy"
+        >
+        <div class="body">
+          <span class="badge eletrico">Elétrico</span>
+          <h3>Tesla Model 3</h3>
+          <p>Sedã 100% elétrico com autonomia de até 629 km (ciclo WLTP) e aceleração de 0 a 100 em 3,1 s na versão Performance.</p>
+          <div class="specs">
+            <span>&#9889; 513 cv</span>
+            <span>&#128652; 261 km/h</span>
+            <span>&#128167; 629 km</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- ── card 4 ── -->
+      <article class="card">
+        <img
+          class="thumb"
+          src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=600&h=400&fit=crop"
+          alt="Volkswagen Golf GTI"
+          loading="lazy"
+        >
+        <div class="body">
+          <span class="badge hatch">Hatch</span>
+          <h3>Volkswagen Golf GTI</h3>
+          <p>O lendário hot hatch que definiu o segmento. Motor 2.0 TSI de 245 cv com suspensão esportiva adaptativa.</p>
+          <div class="specs">
+            <span>&#9889; 245 cv</span>
+            <span>&#128652; 250 km/h</span>
+            <span>&#128176; Desde R$ 210.000</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- ── card 5 ── -->
+      <article class="card">
+        <img
+          class="thumb"
+          src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=600&h=400&fit=crop"
+          alt="Porsche 911 Carrera"
+          loading="lazy"
+        >
+        <div class="body">
+          <span class="badge luxo">Luxo</span>
+          <h3>Porsche 911 Carrera</h3>
+          <p>Clássico atemporal com motor boxer seis-cilindros biturbo e tração traseira. 0 a 100 km/h em 4,2 s.</p>
+          <div class="specs">
+            <span>&#9889; 385 cv</span>
+            <span>&#128652; 293 km/h</span>
+            <span>&#128176; Desde R$ 580.000</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- ── card 6 ── -->
+      <article class="card">
+        <img
+          class="thumb"
+          src="https://images.unsplash.com/photo-1583267746897-2fd4151f0e6c?w=600&h=400&fit=crop"
+          alt="Toyota Hilux"
+          loading="lazy"
+        >
+        <div class="body">
+          <span class="badge pickup">Picape</span>
+          <h3>Toyota Hilux</h3>
+          <p>Picape média lendária pela durabilidade extrema e capacidade de carga. Motor 2.8 turbodiesel de 204 cv.</p>
+          <div class="specs">
+            <span>&#9889; 204 cv</span>
+            <span>&#128652; 175 km/h</span>
+            <span>&#128176; Desde R$ 240.000</span>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+  <footer>
+    <p>AutoGallery &mdash; Projeto desenvolvido para actividadT2L2 &bull; Conteúdo fictício</p>
+  </footer>
+</body>
+</html>
