@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carros em destaque — actividadT2L2</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-alt: #334155;
+      --accent: #38bdf8;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 60vh;
+      padding: 4rem 1.5rem;
+      background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 60%, #020617 100%);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 6vw, 4rem);
+      margin: 0 0 1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      font-size: clamp(1rem, 2.5vw, 1.35rem);
+      max-width: 40ch;
+      margin: 0 0 2rem;
+      color: var(--muted);
+    }
+
+    .hero .cta {
+      display: inline-block;
+      padding: 0.85rem 2rem;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #04283a;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .hero .cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(56, 189, 248, 0.35);
+    }
+
+    .gallery {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 4rem 1.5rem;
+    }
+
+    .gallery h2 {
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      text-align: center;
+      margin: 0 0 2.5rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--surface-alt);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent);
+    }
+
+    .card .thumb {
+      height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.5rem;
+    }
+
+    .card:nth-child(1) .thumb { background: linear-gradient(135deg, #ef4444, #7f1d1d); }
+    .card:nth-child(2) .thumb { background: linear-gradient(135deg, #22c55e, #14532d); }
+    .card:nth-child(3) .thumb { background: linear-gradient(135deg, #3b82f6, #1e3a8a); }
+    .card:nth-child(4) .thumb { background: linear-gradient(135deg, #f59e0b, #78350f); }
+    .card:nth-child(5) .thumb { background: linear-gradient(135deg, #a855f7, #4c1d95); }
+    .card:nth-child(6) .thumb { background: linear-gradient(135deg, #06b6d4, #164e63); }
+
+    .card .body {
+      padding: 1.25rem 1.5rem 1.75rem;
+    }
+
+    .card h3 {
+      margin: 0 0 0.5rem;
+      font-size: 1.25rem;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1.5rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--surface-alt);
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <h1>Paixão sobre quatro rodas</h1>
+    <p>Descubra uma seleção de carros icônicos, do desempenho puro ao conforto do dia a dia.</p>
+    <a class="cta" href="#galeria">Ver a galeria</a>
+  </header>
+
+  <main id="galeria" class="gallery">
+    <h2>Galeria de modelos</h2>
+    <div class="grid">
+      <article class="card">
+        <div class="thumb">🏎️</div>
+        <div class="body">
+          <h3>Ferrari 296 GTB</h3>
+          <p>Esportivo híbrido com motor V6 biturbo, unindo emoção de pista e eficiência.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb">🚙</div>
+        <div class="body">
+          <h3>Jeep Wrangler</h3>
+          <p>Ícone off-road com tração 4x4 robusta, pronto para qualquer terreno.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb">⚡</div>
+        <div class="body">
+          <h3>Tesla Model 3</h3>
+          <p>Sedã 100% elétrico com autonomia generosa e tecnologia de ponta.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb">🚗</div>
+        <div class="body">
+          <h3>Volkswagen Golf GTI</h3>
+          <p>Hot hatch equilibrado, divertido de dirigir e prático no dia a dia.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb">🏁</div>
+        <div class="body">
+          <h3>Porsche 911 Carrera</h3>
+          <p>Clássico atemporal com motor traseiro e dinâmica de condução afiada.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb">🛻</div>
+        <div class="body">
+          <h3>Toyota Hilux</h3>
+          <p>Picape lendária pela durabilidade e capacidade de carga em trabalho pesado.</p>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <p>Feito com HTML e CSS puros — actividadT2L2</p>
+  </footer>
+</body>
+</html>
