@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rolex — Timeless Elegance</title>
+  <style>
+    /* ── Reset & base ── */
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #0a0a0a;
+      color: #f5f5f0;
+      line-height: 1.6;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* ── Typography ── */
+    h1, h2, h3, h4 {
+      font-family: Georgia, "Times New Roman", Times, serif;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+    }
+
+    .gold {
+      color: #c9a96e;
+    }
+
+    .gold-divider {
+      width: 60px;
+      height: 2px;
+      background: #c9a96e;
+      border: 0;
+      margin: 1rem auto;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 100vh;
+      padding: 3rem 1.5rem;
+      background: radial-gradient(ellipse at 50% 30%, #1a1a1a 0%, #0a0a0a 70%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, #c9a96e, transparent);
+    }
+
+    .hero::after {
+      content: "✦";
+      position: absolute;
+      top: 2.5rem;
+      font-size: 1.4rem;
+      color: #c9a96e;
+      opacity: 0.6;
+    }
+
+    .hero .crown {
+      font-size: clamp(2.8rem, 8vw, 5.5rem);
+      margin: 0 0 0.5rem;
+      line-height: 1.05;
+      color: #f5f5f0;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+    }
+
+    .hero .crown .gold {
+      display: block;
+      font-size: clamp(3.6rem, 10vw, 7rem);
+      letter-spacing: 0.3em;
+    }
+
+    .hero p {
+      font-size: clamp(1rem, 2.2vw, 1.3rem);
+      max-width: 52ch;
+      margin: 0.5rem 0 2rem;
+      color: #999;
+    }
+
+    .hero .scroll-indicator {
+      position: absolute;
+      bottom: 2.5rem;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: #666;
+    }
+
+    .hero .scroll-indicator::after {
+      content: "";
+      display: block;
+      width: 1px;
+      height: 30px;
+      background: #666;
+      margin: 0.5rem auto 0;
+    }
+
+    /* ── Section shared ── */
+    section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 5rem 1.5rem;
+    }
+
+    section h2 {
+      font-size: clamp(1.6rem, 4vw, 2.6rem);
+      text-align: center;
+      margin: 0 0 0.75rem;
+      color: #f5f5f0;
+    }
+
+    section .subtitle {
+      text-align: center;
+      color: #777;
+      font-size: 1rem;
+      max-width: 60ch;
+      margin: 0 auto 3.5rem;
+    }
+
+    /* ── Gallery ── */
+    .gallery-section {
+      background: #111;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .card {
+      background: #1a1a1a;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #2a2a2a;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: #c9a96e;
+      box-shadow: 0 8px 32px rgba(201, 169, 110, 0.12);
+    }
+
+    .card .thumb {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      background: #222;
+    }
+
+    .card .body {
+      padding: 1.25rem 1.5rem 1.75rem;
+    }
+
+    .card h3 {
+      margin: 0 0 0.3rem;
+      font-size: 1.2rem;
+      color: #f5f5f0;
+    }
+
+    .card .year {
+      font-size: 0.8rem;
+      color: #c9a96e;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.6rem;
+    }
+
+    .card p {
+      margin: 0;
+      color: #999;
+      font-size: 0.92rem;
+    }
+
+    .card .features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.8rem;
+      border-top: 1px solid #2a2a2a;
+      padding-top: 0.8rem;
+    }
+
+    .card .features span {
+      font-size: 0.78rem;
+      color: #777;
+      padding: 0.2rem 0.5rem;
+      border: 1px solid #333;
+      border-radius: 4px;
+    }
+
+    /* ── Heritage ── */
+    .heritage-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .heritage-content p {
+      color: #bbb;
+      font-size: 1rem;
+      margin: 0 0 1rem;
+    }
+
+    .heritage-content .highlight {
+      border-left: 3px solid #c9a96e;
+      padding: 1rem 0 1rem 1.5rem;
+      background: #111;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .heritage-content .highlight p {
+      font-style: italic;
+      color: #c9a96e;
+      margin: 0;
+      font-size: 0.95rem;
+    }
+
+    .heritage-content .milestones {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .heritage-content .milestones li {
+      padding: 0.6rem 0;
+      border-bottom: 1px solid #222;
+      color: #bbb;
+      font-size: 0.92rem;
+    }
+
+    .heritage-content .milestones li:last-child {
+      border-bottom: 0;
+    }
+
+    .heritage-content .milestones li strong {
+      color: #c9a96e;
+    }
+
+    /* ── Craftsmanship ── */
+    .craftsmanship-section {
+      background: #111;
+    }
+
+    .craft-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+      margin-top: 0.5rem;
+    }
+
+    .craft-card {
+      text-align: center;
+      padding: 2rem 1.5rem;
+      border-radius: 12px;
+      border: 1px solid #2a2a2a;
+      transition: border-color 0.3s ease;
+    }
+
+    .craft-card:hover {
+      border-color: #c9a96e;
+    }
+
+    .craft-card .icon {
+      font-size: 2.2rem;
+      margin-bottom: 0.8rem;
+      display: block;
+    }
+
+    .craft-card h3 {
+      font-size: 1.15rem;
+      margin: 0 0 0.6rem;
+      color: #f5f5f0;
+    }
+
+    .craft-card p {
+      color: #888;
+      font-size: 0.9rem;
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      padding: 3rem 1.5rem 2.5rem;
+      color: #555;
+      font-size: 0.82rem;
+      border-top: 1px solid #1a1a1a;
+    }
+
+    footer p {
+      margin: 0.4rem 0;
+    }
+
+    footer .footer-gold {
+      color: #c9a96e;
+      font-size: 0.9rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      .hero { min-height: 85vh; }
+
+      .heritage-content {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      section { padding: 3.5rem 1.25rem; }
+
+      .card .thumb { height: 180px; }
+    }
+
+    @media (max-width: 480px) {
+      .hero { min-height: 80vh; padding: 2rem 1rem; }
+      .hero .crown .gold { font-size: clamp(2.6rem, 14vw, 4rem); }
+
+      .grid { gap: 1.25rem; }
+      .craft-grid { gap: 1.25rem; }
+
+      .card .thumb { height: 160px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══ Hero ═══ -->
+  <header class="hero">
+    <h1 class="crown">
+      <span class="gold">Rolex</span>
+      A Crown for Every Achievement
+    </h1>
+    <p>For over a century, Rolex has crafted precision timepieces that transcend function &mdash; symbols of excellence, heritage, and enduring legacy.</p>
+    <div class="scroll-indicator">Discover</div>
+  </header>
+
+  <!-- ═══ Gallery ═══ -->
+  <main>
+    <section id="gallery" class="gallery-section">
+      <h2>Iconic <span class="gold">Models</span></h2>
+      <p class="subtitle">Each Rolex tells a story of innovation, daring, and craftsmanship. Explore six of the most celebrated references ever created.</p>
+
+      <div class="grid">
+
+        <!-- ── Submariner ── -->
+        <article class="card">
+          <img
+            class="thumb"
+            src="https://picsum.photos/seed/submariner/600/400"
+            alt="Rolex Submariner — divers' watch with rotating bezel"
+            loading="lazy"
+          >
+          <div class="body">
+            <div class="year">Introduced 1953</div>
+            <h3>Submariner</h3>
+            <p>The definitive divers' watch. Water-resistant to 300 m with a unidirectional rotatable bezel and Chromalight luminescence.</p>
+            <div class="features">
+              <span>Oyster case</span>
+              <span>300 m</span>
+              <span>Cal. 3230</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- ── Daytona ── -->
+        <article class="card">
+          <img
+            class="thumb"
+            src="https://picsum.photos/seed/daytona/600/400"
+            alt="Rolex Cosmograph Daytona — chronograph watch"
+            loading="lazy"
+          >
+          <div class="body">
+            <div class="year">Introduced 1963</div>
+            <h3>Cosmograph Daytona</h3>
+            <p>Born for racing. The ultimate chronograph with a tachymetric bezel and high-performance Calibre 4131 movement.</p>
+            <div class="features">
+              <span>Chronograph</span>
+              <span>Tachymeter</span>
+              <span>Cal. 4131</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- ── Datejust ── -->
+        <article class="card">
+          <img
+            class="thumb"
+            src="https://picsum.photos/seed/datejust/600/400"
+            alt="Rolex Datejust — classic dress watch with date window"
+            loading="lazy"
+          >
+          <div class="body">
+            <div class="year">Introduced 1945</div>
+            <h3>Datejust</h3>
+            <p>The world&rsquo;s first self-winding chronometer to display the date in a window on the dial. Timeless elegance across generations.</p>
+            <div class="features">
+              <span>Date window</span>
+              <span>Cyclops lens</span>
+              <span>Jubilee bracelet</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- ── Day-Date ── -->
+        <article class="card">
+          <img
+            class="thumb"
+            src="https://picsum.photos/seed/daydate/600/400"
+            alt="Rolex Day-Date — President watch with day and date display"
+            loading="lazy"
+          >
+          <div class="body">
+            <div class="year">Introduced 1956</div>
+            <h3>Day-Date</h3>
+            <p>The &ldquo;President&rdquo; watch. The first to spell out the day of the week in full, available exclusively in precious metals.</p>
+            <div class="features">
+              <span>Day &amp; date</span>
+              <span>President bracelet</span>
+              <span>18k gold / platinum</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- ── GMT-Master II ── -->
+        <article class="card">
+          <img
+            class="thumb"
+            src="https://picsum.photos/seed/gmtmaster/600/400"
+            alt="Rolex GMT-Master II — dual-time-zone watch"
+            loading="lazy"
+          >
+          <div class="body">
+            <div class="year">Introduced 1955 / II: 1982</div>
+            <h3>GMT-Master II</h3>
+            <p>Designed for pilots and globetrotters. Simultaneously displays two time zones with an independent 24-hour hand.</p>
+            <div class="features">
+              <span>Dual time zone</span>
+              <span>24-h bezel</span>
+              <span>Cerachrom insert</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- ── Explorer ── -->
+        <article class="card">
+          <img
+            class="thumb"
+            src="https://picsum.photos/seed/explorer/600/400"
+            alt="Rolex Explorer — expedition watch"
+            loading="lazy"
+          >
+          <div class="body">
+            <div class="year">Introduced 1953</div>
+            <h3>Explorer</h3>
+            <p>Companion of mountaineers who conquered Everest. Legendary for its durability, legibility, and understated robustness.</p>
+            <div class="features">
+              <span>Oyster case</span>
+              <span>Chronometer</span>
+              <span>Cal. 3230</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ═══ Heritage ═══ -->
+    <section id="heritage">
+      <h2>Our <span class="gold">Heritage</span></h2>
+      <p class="subtitle">From a London workshop to the world&rsquo;s most recognised crown &mdash; a century of pioneering spirit.</p>
+
+      <div class="heritage-content">
+        <div>
+          <p>Rolex was founded in London in 1905 by Hans Wilsdorf and Alfred Davis with a bold vision: to create wristwatches of exceptional precision and reliability. In an era dominated by pocket watches, Wilsdorf bet on the wristwatch — a gamble that would redefine horology.</p>
+          <p>In 1910, a Rolex became the first wristwatch to receive a Swiss Certificate of Chronometric Precision. Three years later, the British Kew Observatory awarded Rolex the highest precision certificate ever granted — a Class A distinction.</p>
+          <p>Relocating to Geneva after the First World War, the company pioneered the world&rsquo;s first waterproof wristwatch — the Oyster (1926) — and the first self-winding Perpetual movement (1931). These inventions laid the foundation for every modern Rolex.</p>
+          <div class="highlight">
+            <p>&ldquo;I found that a waterproof, dustproof, shockproof, and self-winding watch was not only the best solution then, but also the only logical line of development.&rdquo; &mdash; Hans Wilsdorf</p>
+          </div>
+        </div>
+
+        <div>
+          <ul class="milestones">
+            <li><strong>1905</strong> — Founded in London by Hans Wilsdorf</li>
+            <li><strong>1910</strong> — First chronometric certificate for a wristwatch</li>
+            <li><strong>1926</strong> — Launch of the Oyster, first waterproof wristwatch</li>
+            <li><strong>1931</strong> — Invention of the Perpetual self-winding mechanism</li>
+            <li><strong>1945</strong> — Datejust: first self-winding chronometer with date window</li>
+            <li><strong>1953</strong> — Submariner and Explorer introduced</li>
+            <li><strong>1956</strong> — Day-Date: the &ldquo;President&rdquo; watch</li>
+            <li><strong>1963</strong> — Cosmograph Daytona launched</li>
+            <li><strong>2005</strong> — Cerachrom ceramic bezel in-house production</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ Craftsmanship ═══ -->
+    <section id="craftsmanship" class="craftsmanship-section">
+      <h2>The Art of <span class="gold">Craftsmanship</span></h2>
+      <p class="subtitle">Every Rolex is the result of thousands of hours of design, engineering, and hand-finishing — governed by standards that exceed Swiss chronometer requirements.</p>
+
+      <div class="craft-grid">
+
+        <div class="craft-card">
+          <span class="icon">⚙️</span>
+          <h3>In-House Movements</h3>
+          <p>Every mechanical movement is designed, developed, and produced entirely in Rolex&rsquo;s own facilities — from raw materials to final assembly. Each caliber undergoes rigorous testing over multiple days.</p>
+        </div>
+
+        <div class="craft-card">
+          <span class="icon">🔬</span>
+          <h3>Superlative Chronometer</h3>
+          <p>Rolex was the first brand to certify its entire production as chronometers. Today, every watch must pass the Superlative Chronometer test: &minus;2 / +2 seconds per day after casing, exceeding COSC standards.</p>
+        </div>
+
+        <div class="craft-card">
+          <span class="icon">💎</span>
+          <h3>Materials Mastery</h3>
+          <p>Rolex operates its own foundry to produce Oystersteel (904L), Everose gold, and Cerachrom ceramic bezels. Each alloy is engineered for maximum corrosion resistance, brilliance, and longevity.</p>
+        </div>
+
+        <div class="craft-card">
+          <span class="icon">👁️</span>
+          <h3>Hand Assembly &amp; Finish</h3>
+          <p>Each movement is assembled by hand under microscope by master watchmakers. Finishing techniques — Côtes de Genève, circular graining, chamfering — are executed by hand to ensure flawless precision and beauty.</p>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ═══ Footer ═══ -->
+  <footer>
+    <p class="footer-gold">Rolex &mdash; Timeless Elegance</p>
+    <p>This is an educational project created for actividadT2L2.</p>
+    <p>All watch descriptions and historical references are for illustrative purposes. Rolex&reg; is a registered trademark of Rolex SA.</p>
+  </footer>
+</body>
+</html>
